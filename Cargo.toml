@@ -9,8 +9,8 @@ edition = "2024"
 license = "Apache-2.0"
 
 [workspace.dependencies]
-fastcrypto = { git = "https://github.com/MystenLabs/fastcrypto", rev = "d2e2d13be3e550745739144e2a090b9675e4ffcb", features = ["aes"] }
-fastcrypto-tbls = { git = "https://github.com/MystenLabs/fastcrypto", rev = "d2e2d13be3e550745739144e2a090b9675e4ffcb" }
+fastcrypto = { git = "https://github.com/MystenLabs/fastcrypto", rev = "d79dac236671980f20308b621b15264a4fa2ec16", features = ["aes"] }
+fastcrypto-threshold = { git = "https://github.com/MystenLabs/fastcrypto", rev = "d79dac236671980f20308b621b15264a4fa2ec16" }
 bcs = "0.1.6"
 serde = "1.0.210"
 serde_json = "1.0.138"

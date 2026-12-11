@@ -67,5 +67,5 @@ test-cluster = { workspace = true }
 myso-move-build = { workspace = true }
 move-package-alt.workspace = true
 temp-env = { version = "0.3", features = ["async_closure"] }
-fastcrypto-tbls = { workspace = true }
+fastcrypto-threshold = { workspace = true }
 wiremock = "0.5"

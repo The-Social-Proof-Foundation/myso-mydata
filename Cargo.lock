@@ -1722,7 +1722,7 @@ name = "consensus-config"
 version = "0.0.1"
 source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#bad0ad573f00d1c96e7fcdda39b164446073def1"
 dependencies = [
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "mysten-network",
  "rand 0.8.5",
  "serde",
@@ -1746,7 +1746,7 @@ dependencies = [
  "dashmap",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "http 1.4.0",
  "itertools 0.13.0",
@@ -1791,7 +1791,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "base64 0.21.7",
  "consensus-config",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "serde",
 ]
 
@@ -2056,8 +2056,8 @@ name = "crypto"
 version = "0.6.0"
 dependencies = [
  "bcs",
- "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-threshold",
  "hex",
  "itertools 0.14.0",
  "myso-sdk-types 0.2.2 (git+https://github.com/the-social-proof-foundation/myso-rust-sdk?branch=main)",
@@ -2908,7 +2908,7 @@ dependencies = [
  "ecdsa 0.16.9",
  "ed25519-consensus",
  "elliptic-curve 0.13.8",
- "fastcrypto-derive",
+ "fastcrypto-derive 0.1.3",
  "generic-array",
  "hex",
  "hex-literal",
@@ -2921,7 +2921,7 @@ dependencies = [
  "rand 0.8.5",
  "readonly",
  "rfc6979 0.4.0",
- "rsa",
+ "rsa 0.8.2",
  "schemars 0.8.22",
  "secp256k1",
  "serde",
@@ -2938,6 +2938,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "fastcrypto"
+version = "0.1.12"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
+dependencies = [
+ "aes",
+ "aes-gcm",
+ "aes-gcm-siv",
+ "ark-ec",
+ "ark-ff",
+ "ark-secp256k1",
+ "ark-secp256r1",
+ "ark-serialize",
+ "auto_ops",
+ "base64ct",
+ "bcs",
+ "bech32",
+ "bincode",
+ "blake2",
+ "blst",
+ "bs58 0.4.0",
+ "bulletproofs",
+ "cbc",
+ "ciborium",
+ "ctr",
+ "curve25519-dalek",
+ "derive_more 0.99.20",
+ "digest 0.10.7",
+ "ecdsa 0.16.9",
+ "ed25519-consensus",
+ "elliptic-curve 0.13.8",
+ "fastcrypto-derive 0.1.5",
+ "generic-array",
+ "hex",
+ "hex-literal",
+ "hkdf",
+ "itertools 0.12.1",
+ "lazy_static",
+ "merlin",
+ "num-bigint 0.4.6",
+ "once_cell",
+ "p256",
+ "p384",
+ "rand 0.8.5",
+ "readonly",
+ "rfc6979 0.4.0",
+ "rsa 0.9.10",
+ "rustls-pki-types",
+ "schemars 0.8.22",
+ "secp256k1",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "sha2 0.10.9",
+ "sha3 0.10.8",
+ "signature 2.2.0",
+ "static_assertions",
+ "thiserror 1.0.69",
+ "tokio",
+ "typenum",
+ "x509-parser",
+ "zeroize",
+]
+
+[[package]]
 name = "fastcrypto-derive"
 version = "0.1.3"
 source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
@@ -2947,13 +3011,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "fastcrypto-derive"
+version = "0.1.5"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
+dependencies = [
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "fastcrypto-tbls"
 version = "0.1.0"
 source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
 dependencies = [
  "bcs",
  "digest 0.10.7",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "hex",
  "itertools 0.10.5",
  "rand 0.8.5",
@@ -2967,12 +3040,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "fastcrypto-threshold"
+version = "0.1.1"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
+dependencies = [
+ "bcs",
+ "digest 0.10.7",
+ "fastcrypto 0.1.12",
+ "fastcrypto-derive 0.1.5",
+ "hex",
+ "itertools 0.12.1",
+ "rand 0.8.5",
+ "reed-solomon-erasure",
+ "serde",
+ "sha3 0.10.8",
+ "tap",
+ "tracing",
+ "typenum",
+ "zeroize",
+]
+
+[[package]]
 name = "fastcrypto-vdf"
 version = "0.1.0"
 source = "git+https://github.com/MystenLabs/fastcrypto?rev=d2e2d13be3e550745739144e2a090b9675e4ffcb#d2e2d13be3e550745739144e2a090b9675e4ffcb"
 dependencies = [
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "lazy_static",
  "num-bigint 0.4.6",
  "num-integer",
@@ -2998,7 +3092,7 @@ dependencies = [
  "bcs",
  "byte-slice-cast",
  "derive_more 0.99.20",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "ff 0.13.1",
  "im",
  "itertools 0.12.1",
@@ -3552,6 +3646,9 @@ name = "hashbrown"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a9ee70c43aaf417c914396645a0fa852624801b24ebb7ae78fe8272889ac888"
+dependencies = [
+ "ahash 0.7.8",
+]
 
 [[package]]
 name = "hashbrown"
@@ -4580,8 +4677,8 @@ dependencies = [
  "bcs",
  "crypto",
  "duration-str",
- "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-threshold",
  "futures",
  "git-version",
  "hex",
@@ -4886,6 +4983,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "605d9697bcd5ef3a42d38efc51541aa3d6a4a25f7ab6d1ed0da5ac632a26b470"
 dependencies = [
  "logos-codegen",
+]
+
+[[package]]
+name = "lru"
+version = "0.7.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e999beba7b6e8345721bd280141ed958096a2e4abdf74f67ff4ce49b4b54e47a"
+dependencies = [
+ "hashbrown 0.12.3",
 ]
 
 [[package]]
@@ -5958,7 +6064,7 @@ dependencies = [
  "clap",
  "crypto",
  "dirs 5.0.1",
- "fastcrypto",
+ "fastcrypto 0.1.12",
  "mydata-sdk",
  "myso-keys",
  "myso-sdk",
@@ -5978,8 +6084,8 @@ version = "0.6.0"
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-threshold",
  "myso-rpc 0.2.2 (git+https://github.com/the-social-proof-foundation/myso-rust-sdk?branch=main)",
  "myso-sdk-types 0.2.2 (git+https://github.com/the-social-proof-foundation/myso-rust-sdk?branch=main)",
  "myso-types",
@@ -5996,8 +6102,8 @@ dependencies = [
  "bcs",
  "clap",
  "dirs 5.0.1",
- "fastcrypto",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-threshold",
  "move-package-alt-compilation",
  "mydata-committee",
  "myso-move-build",
@@ -6052,7 +6158,7 @@ dependencies = [
  "bcs",
  "chrono",
  "crypto",
- "fastcrypto",
+ "fastcrypto 0.1.12",
  "myso-sdk-types 0.2.2 (git+https://github.com/the-social-proof-foundation/myso-rust-sdk?branch=main)",
  "myso-types",
  "rand 0.8.5",
@@ -6202,7 +6308,7 @@ dependencies = [
  "consensus-config",
  "csv",
  "dirs 4.0.0",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "move-vm-config",
  "myso-keys",
  "myso-protocol-config",
@@ -6247,7 +6353,7 @@ dependencies = [
  "either",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-tbls",
  "fastcrypto-zkp",
  "futures",
@@ -6515,7 +6621,7 @@ dependencies = [
  "anyhow",
  "bcs",
  "camino",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "move-binary-format",
  "move-core-types",
  "myso-config",
@@ -6562,7 +6668,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "move-binary-format",
  "move-bytecode-utils",
  "move-core-types",
@@ -6587,7 +6693,7 @@ dependencies = [
  "cached",
  "chrono",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-zkp",
  "futures",
  "http-body 0.4.6",
@@ -6635,7 +6741,7 @@ version = "0.0.1"
 source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#bad0ad573f00d1c96e7fcdda39b164446073def1"
 dependencies = [
  "anyhow",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "jsonrpsee",
  "myso-json",
  "myso-json-rpc-types",
@@ -6658,7 +6764,7 @@ dependencies = [
  "bcs",
  "colored",
  "enum_dispatch",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "itertools 0.13.0",
  "json_to_table",
  "move-binary-format",
@@ -6694,7 +6800,7 @@ dependencies = [
  "bcs",
  "bip32",
  "colored",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "jsonrpc",
  "mockall",
  "myso-types",
@@ -6726,7 +6832,7 @@ version = "0.0.1"
 source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#bad0ad573f00d1c96e7fcdda39b164446073def1"
 dependencies = [
  "anyhow",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "myso-tls",
  "myso-types",
  "mysten-metrics",
@@ -6744,7 +6850,7 @@ version = "0.0.1"
 source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#bad0ad573f00d1c96e7fcdda39b164446073def1"
 dependencies = [
  "anyhow",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "move-binary-format",
  "move-bytecode-utils",
@@ -6774,7 +6880,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-vdf",
  "fastcrypto-zkp",
  "indexmap 2.13.0",
@@ -6797,7 +6903,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -6818,7 +6924,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -6839,7 +6945,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-zkp",
  "indexmap 2.13.0",
  "move-binary-format",
@@ -6867,7 +6973,7 @@ dependencies = [
  "bytes",
  "dashmap",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-tbls",
  "futures",
  "governor",
@@ -6917,7 +7023,7 @@ dependencies = [
  "bin-version",
  "clap",
  "consensus-core",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-zkp",
  "futures",
  "http 1.4.0",
@@ -7061,7 +7167,7 @@ version = "0.0.1"
 source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=main#bad0ad573f00d1c96e7fcdda39b164446073def1"
 dependencies = [
  "clap",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "move-binary-format",
  "move-core-types",
  "move-vm-config",
@@ -7138,7 +7244,7 @@ dependencies = [
  "base64 0.21.7",
  "bcs",
  "bytes",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "http 1.4.0",
  "itertools 0.13.0",
@@ -7191,7 +7297,7 @@ dependencies = [
  "bcs",
  "clap",
  "colored",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "futures-core",
  "jsonrpsee",
@@ -7268,7 +7374,7 @@ dependencies = [
  "anemo",
  "anemo-tower",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "lru 0.10.1",
  "move-package-alt",
  "move-package-alt-compilation",
@@ -7294,7 +7400,7 @@ dependencies = [
  "bcs",
  "byteorder",
  "bytes",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "indicatif",
  "integer-encoding",
@@ -7329,7 +7435,7 @@ dependencies = [
  "chrono",
  "clap",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "hyper 1.8.1",
  "hyper-rustls",
@@ -7399,7 +7505,7 @@ dependencies = [
  "anemo",
  "anyhow",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "move-bytecode-utils",
  "myso-config",
  "myso-genesis-builder",
@@ -7454,7 +7560,7 @@ dependencies = [
  "axum 0.8.8",
  "axum-server",
  "ed25519",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "pkcs8 0.10.2",
  "rcgen",
  "reqwest",
@@ -7519,7 +7625,7 @@ dependencies = [
  "derive_more 1.0.0",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-tbls",
  "fastcrypto-zkp",
  "im",
@@ -7645,7 +7751,7 @@ dependencies = [
  "antithesis_sdk",
  "anyhow",
  "either",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "myso-macros",
  "mysten-metrics",
@@ -7694,7 +7800,7 @@ dependencies = [
  "bytes",
  "dashmap",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "futures",
  "http 1.4.0",
  "http-body 1.0.1",
@@ -8661,6 +8767,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "pkcs1"
+version = "0.7.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c8ffb9f10fa047879315e6625af03c164b16962a5368d724ed16323b68ace47f"
+dependencies = [
+ "der 0.7.10",
+ "pkcs8 0.10.2",
+ "spki 0.7.3",
+]
+
+[[package]]
 name = "pkcs8"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9497,6 +9614,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "reed-solomon-erasure"
+version = "6.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7263373d500d4d4f505d43a2a662d475a894aa94503a1ee28e9188b5f3960d4f"
+dependencies = [
+ "libm",
+ "lru 0.7.8",
+ "smallvec",
+ "spin",
+]
+
+[[package]]
 name = "ref-cast"
 version = "1.0.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9704,11 +9833,32 @@ dependencies = [
  "num-integer",
  "num-iter",
  "num-traits",
- "pkcs1",
+ "pkcs1 0.4.1",
  "pkcs8 0.9.0",
  "rand_core 0.6.4",
  "sha2 0.10.9",
  "signature 2.2.0",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "rsa"
+version = "0.9.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d"
+dependencies = [
+ "const-oid",
+ "digest 0.10.7",
+ "num-bigint-dig",
+ "num-integer",
+ "num-traits",
+ "pkcs1 0.7.5",
+ "pkcs8 0.10.2",
+ "rand_core 0.6.4",
+ "sha2 0.10.9",
+ "signature 2.2.0",
+ "spki 0.7.3",
  "subtle",
  "zeroize",
 ]
@@ -10389,7 +10539,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "bcs",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "serde",
  "serde_repr",
 ]
@@ -11027,7 +11177,7 @@ source = "git+https://github.com/the-social-proof-foundation/myso-core?branch=ma
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fastcrypto-zkp",
  "futures",
  "jsonrpsee",
@@ -11899,7 +12049,7 @@ dependencies = [
  "bincode",
  "collectable",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.9",
  "fdlimit",
  "hdrhistogram",
  "itertools 0.13.0",
