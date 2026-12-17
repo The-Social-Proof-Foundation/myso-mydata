@@ -20,10 +20,12 @@ use std::time::{Duration, Instant};
 
 use std::borrow::Cow;
 
+use fastcrypto::traits::ToFromBytes;
 use myso_crypto::zklogin::ZkloginVerifier;
 use myso_crypto::MySoVerifier;
 use myso_sdk_types::{Jwk as JWK, JwkId, PersonalMessage, UserSignature};
 use myso_types::base_types::MySoAddress;
+use myso_types::crypto::{CompressedSignature, PublicKey};
 use myso_types::signature::GenericSignature;
 
 type ImHashMap<K, V> = HashMap<K, V>;
@@ -105,6 +107,51 @@ pub fn verify_zklogin_personal_message(
     verifier
         .verify_personal_message(&PersonalMessage(Cow::Borrowed(message)), &sig)
         .map_err(|e| format!("zkLogin proof rejected: {e}"))
+}
+
+/// The zkLogin members' signatures in a multisig certificate, each with that member's address.
+/// Social accounts are multisigs, and right after sign-in only their zkLogin member can sign.
+/// `None` when any member signed with another scheme: those go to the plain verifier.
+pub fn multisig_zklogin_members(
+    signature: &GenericSignature,
+    user: MySoAddress,
+) -> Result<Option<Vec<(GenericSignature, MySoAddress)>>, String> {
+    let GenericSignature::MultiSig(multisig) = signature else {
+        return Ok(None);
+    };
+    let sigs = multisig.get_sigs();
+    if !sigs.iter().all(|s| matches!(s, CompressedSignature::ZkLogin(_))) {
+        return Ok(None);
+    }
+    let pk = multisig.get_pk();
+    if MySoAddress::from(pk) != user {
+        return Err("multisig key is for a different address".to_string());
+    }
+    let indices = multisig
+        .get_indices()
+        .map_err(|e| format!("multisig bitmap: {e}"))?;
+    let mut weight: u16 = 0;
+    let mut members = Vec::with_capacity(sigs.len());
+    for (sig, index) in sigs.iter().zip(indices) {
+        let (member, member_weight) = pk
+            .pubkeys()
+            .get(index as usize)
+            .ok_or_else(|| "multisig member index out of range".to_string())?;
+        if !matches!(member, PublicKey::ZkLogin(_)) {
+            return Err("zkLogin signature for a non-zkLogin member".to_string());
+        }
+        let CompressedSignature::ZkLogin(bytes) = sig else {
+            unreachable!()
+        };
+        let member_sig = GenericSignature::from_bytes(&bytes.0)
+            .map_err(|e| format!("zkLogin member signature: {e}"))?;
+        weight = weight.saturating_add(u16::from(*member_weight));
+        members.push((member_sig, MySoAddress::from(member)));
+    }
+    if weight < *pk.threshold() {
+        return Err("multisig signatures below threshold".to_string());
+    }
+    Ok(Some(members))
 }
 
 /// Issuer and key id the proof was made against.
@@ -192,6 +239,23 @@ impl ZkLoginCertVerifier {
         self.ensure_jwk(&id).await?;
         let jwks = self.jwks.read().unwrap_or_else(|e| e.into_inner()).clone();
         verify_zklogin_personal_message(signature, message, user, epoch, jwks)
+    }
+
+    /// Verifies each zkLogin member signature from `multisig_zklogin_members` for its member.
+    pub async fn verify_members<F, Fut>(
+        &self,
+        members: &[(GenericSignature, MySoAddress)],
+        message: &[u8],
+        fetch_epoch: F,
+    ) -> Result<(), String>
+    where
+        F: Fn() -> Fut,
+        Fut: std::future::Future<Output = Result<u64, String>>,
+    {
+        for (signature, member) in members {
+            self.verify(signature, message, *member, &fetch_epoch).await?;
+        }
+        Ok(())
     }
 
     async fn current_epoch<F, Fut>(&self, fetch_epoch: F) -> Result<u64, String>

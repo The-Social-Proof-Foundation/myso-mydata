@@ -415,14 +415,28 @@ impl Server {
                 })
                 .await
         } else {
-            verify_personal_message_signature(
-                cert.signature.clone(),
-                msg.as_bytes(),
-                cert.user,
-                None,
-            )
-            .await
-            .map_err(|e| format!("{e:?}"))
+            match zklogin::multisig_zklogin_members(&cert.signature, cert.user) {
+                Err(e) => Err(e),
+                Ok(Some(members)) => {
+                    let rpc = self.myso_rpc_client.clone();
+                    self.zklogin
+                        .verify_members(&members, msg.as_bytes(), move || {
+                            let rpc = rpc.clone();
+                            async move {
+                                rpc.get_current_epoch().await.map_err(|e| format!("{e:?}"))
+                            }
+                        })
+                        .await
+                }
+                Ok(None) => verify_personal_message_signature(
+                    cert.signature.clone(),
+                    msg.as_bytes(),
+                    cert.user,
+                    None,
+                )
+                .await
+                .map_err(|e| format!("{e:?}")),
+            }
         };
         verified
             .tap_err(|e| {
